@@ -1,0 +1,46 @@
+{
+  "description": "Port assignments for MCP quickstart servers (SSE/HTTP exposure and Inspector UI)",
+  "servers": {
+    "weather-server-python": {
+      "language": "python",
+      "stdioCommand": ["uv", "--directory", "weather-server-python", "run", "weather.py"],
+      "ssePort": 8100,
+      "sseMethod": "supergateway",
+      "sseCommand": ["npx", "supergateway", "--stdio", "uv --directory weather-server-python run weather.py", "--port", "8100"],
+      "inspectorClientPort": 8200,
+      "inspectorServerPort": 8210
+    },
+    "weather-server-typescript": {
+      "language": "typescript",
+      "stdioCommand": ["node", "weather-server-typescript/build/index.js"],
+      "ssePort": 8101,
+      "sseMethod": "supergateway",
+      "sseCommand": ["npx", "supergateway", "--stdio", "node weather-server-typescript/build/index.js", "--port", "8101"],
+      "inspectorClientPort": 8201,
+      "inspectorServerPort": 8211
+    },
+    "weather-server-go": {
+      "language": "go",
+      "stdioCommand": ["weather-server-go/weather-server-go"],
+      "ssePort": 8102,
+      "sseMethod": "supergateway",
+      "sseCommand": ["npx", "supergateway", "--stdio", "./weather-server-go/weather-server-go", "--port", "8102"],
+      "inspectorClientPort": 8202,
+      "inspectorServerPort": 8212
+    },
+    "weather-server-rust": {
+      "language": "rust",
+      "stdioCommand": ["weather-server-rust/target/release/weather"],
+      "ssePort": 8103,
+      "sseMethod": "supergateway",
+      "sseCommand": ["npx", "supergateway", "--stdio", "./weather-server-rust/target/release/weather", "--port", "8103"],
+      "inspectorClientPort": 8203,
+      "inspectorServerPort": 8213
+    }
+  },
+  "portRanges": {
+    "sse": "8100-8103",
+    "inspectorClient": "8200-8203",
+    "inspectorServer": "8210-8213"
+  }
+}
