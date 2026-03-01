@@ -52,6 +52,15 @@ test_weather_server_typescript() {
     node "${TEST_CLIENT}" node "${server_dir}/build/index.js"
 }
 
+# Test: Go weather server
+test_weather_server_go() {
+    check_dependency go
+    local server_dir="${PROJECT_ROOT}/weather-server-go"
+    cd "${server_dir}"
+    [ -f "weather-server-go" ] || go build -o weather-server-go . >/dev/null 2>&1
+    node "${TEST_CLIENT}" "${server_dir}/weather-server-go"
+}
+
 # Test: Rust weather server
 test_weather_server_rust() {
     check_dependency cargo
@@ -84,13 +93,27 @@ test_mcp_client_typescript() {
     node "${client_dir}/build/index.js" "${MOCK_SERVER}" >/dev/null 2>&1
 }
 
+# Test: Go MCP client
+test_mcp_client_go() {
+    check_dependency go
+    local client_dir="${PROJECT_ROOT}/mcp-client-go"
+    cd "${client_dir}"
+    [ -f "mcp-client-go" ] || go build -o mcp-client-go . >/dev/null 2>&1
+    # Go client needs .env file; it will exit with error when no valid API key is found
+    # but it should still connect to the mock server and list tools first
+    [ -f "${client_dir}/.env" ] || echo "ANTHROPIC_API_KEY=" > "${client_dir}/.env"
+    "${client_dir}/mcp-client-go" node "${MOCK_SERVER}" >/dev/null 2>&1
+}
+
 # Run all tests
 print_header "Running smoke tests"
 run_test "weather-server-python" test_weather_server_python
 run_test "weather-server-typescript" test_weather_server_typescript
+run_test "weather-server-go" test_weather_server_go
 run_test "weather-server-rust" test_weather_server_rust
 run_test "mcp-client-python" test_mcp_client_python
 run_test "mcp-client-typescript" test_mcp_client_typescript
+run_test "mcp-client-go" test_mcp_client_go
 
 # Print summary
 echo ""

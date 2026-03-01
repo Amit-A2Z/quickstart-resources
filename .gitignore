@@ -22,3 +22,13 @@ target
 
 # JetBrains IDEs
 .idea
+
+# Compiled Go binaries
+weather-server-go/weather-server-go
+mcp-client-go/mcp-client-go
+
+# Runtime/orchestrator files
+.server-pids
+.inspector-pids
+.weather-server-*.log
+.inspector-*.log
